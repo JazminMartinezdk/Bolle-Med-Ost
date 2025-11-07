@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Boller med ost i København — Data & Fakta</title>
+    <meta name="description" content="En datavisualisering af boller med ost i København — smag, pris og oplevelse pr. bydel." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+    <style>
+        :root{
+            --bg: #f3e7d8;
+            --paper: #fffaf3;
+            --ink: #2d221b;
+            --accent: #b36b00;
+            --accent-2: #8c4a10;
+            --muted: #6b5b4f;
+            --focus: #0a7cff;
+        }
+        *{box-sizing:border-box}
+        html{scroll-behavior:smooth}
+        body{
+            margin:0;
+            font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            line-height:1.6;
+            font-size: 18px;
+        }
+        h1,h2,h3{font-family: "Playfair Display", Georgia, serif; line-height:1.25; color: var(--ink);}
+        h1{font-size: clamp(2rem, 3vw, 3rem); margin: 0 0 .5rem}
+        h2{font-size: clamp(1.4rem, 2.2vw, 2rem); margin: 0 0 .5rem}
+        h3{font-size: 1.25rem; margin: 0 0 .25rem}
+        a{color: var(--accent);}
+        a:hover{color: var(--accent-2);}
+        .site-header{background: linear-gradient(180deg, #f0e2cf 0%, var(--bg) 100%); border-bottom: 1px solid #e7d9c6;}
+        .wrap{max-width: 1100px; margin: 0 auto; padding: clamp(16px, 3vw, 32px);}
+        .nav{list-style:none; display:flex; gap:1rem; padding:0; margin: .75rem 0 0}
+        .nav a{display:inline-block; padding:.4rem .7rem; border-radius:.6rem; background: var(--paper); border:1px solid #eadcc8;}
+        .section{padding: clamp(24px, 6vw, 80px) 0;}
+        .intro-box{background: var(--paper); border:1px solid #eadcc8; border-radius:12px; padding:1.5rem; margin-top:1rem;}
+        .intro-box p{margin:.4rem 0;}
+        .table-wrap{overflow:auto; background: var(--paper); border:1px solid #eadcc8; border-radius: 12px; padding: 12px;}
+        table{width:100%; border-collapse: collapse;}
+        th, td{padding: .6rem .75rem; border-bottom: 1px solid #eadcc8;}
+        thead th{background:#f6ebdb; text-align:left;}
+        tbody tr:hover{background:#fff;}
+        .chart-card{background: var(--paper); border:1px solid #eadcc8; border-radius: 16px; padding: 12px; height: 320px;}
+        .cards{list-style:none; display:grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; padding:0; margin: 0;}
+        .card{background: var(--paper); border:1px solid #eadcc8; border-radius: 16px; padding: 16px; display:flex; flex-direction:column; gap:.4rem;}
+        .btn{display:inline-block; background: var(--accent); color:#fff; padding:.55rem .9rem; border-radius:.7rem; border:none;}
+        .btn:hover{background: var(--accent-2);}
+        .site-footer{border-top:1px solid #eadcc8; background:#efe1cd;}
+    </style>
+</head>
+<body>
+<header class="site-header" role="banner">
+    <div class="wrap">
+        <h1>Boller med ost i København</h1>
+        <div class="intro-box">
+            <p><strong>Formål:</strong> Denne hjemmeside formidler fakta om <strong>boller med ost i København</strong>.
+                Undersøgelsen ser på smag, pris og oplevelse i forskellige bydele — for at finde ud af, hvor man får den bedste bolle med ost.</p>
+            <p>Dataene er indsamlet gennem cafébesøg og brugeranmeldelser i fire bydele: <em>Indre By, Kastrup, Nørrebro og Østerbro</em>.
+                Resultaterne er præsenteret med tydelige kontraster, læsevenlige farver og et fokus på tilgængelighed.</p>
+        </div>
+        <nav aria-label="Primær">
+            <ul class="nav">
+                <li><a href="#pivot">Pivot-tabel</a></li>
+                <li><a href="#chart">Diagram</a></li>
+                <li><a href="#top">Topsteder</a></li>
+                <li><a href="#design">Designvalg</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main id="main" tabindex="-1">
+    <section id="pivot" class="section">
+        <div class="wrap">
+            <h2>Pivot-tabel: gennemsnit pr. bydel</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                    <tr><th>Bydel</th><th>Gns. BMO-score</th></tr>
+                    </thead>
+                    <tbody>
+                    <tr><td>Indre by</td><td>4.0</td></tr>
+                    <tr><td>Kastrup</td><td>3.0</td></tr>
+                    <tr><td>Nørrebro</td><td>3.0</td></tr>
+                    <tr><td>Østerbro</td><td>3.0</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="chart" class="section">
+        <div class="wrap">
+            <h2>Diagram: Gns. BMO-score pr. bydel</h2>
+            <div class="chart-card">
+                <canvas id="bmoChart" height="240"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <section id="top" class="section">
+        <div class="wrap">
+            <h2>Top 3 steder</h2>
+            <ul class="cards">
+                <li class='card'>
+                    <h3>Lille Petra</h3><p>Indre by — Score: 4.0</p><a class='btn' href='https://www.instagram.com/p/C1jZG8hM0tx/?img_index=1'>Se kilde</a>
+                </li>
+                <li class='card'>
+                    <h3>Riccos</h3><p>Nørrebro — Score: 3.0</p><a class='btn' href='https://www.instagram.com/p/ClL03eSsysD/'>Se kilde</a>
+                </li>
+                <li class='card'>
+                    <h3>Petit Café</h3><p>Østerbro — Score: 3.0</p><a class='btn' href='https://www.instagram.com/p/Cwf6Au7sAC3/?img_index=1'>Se kilde</a>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="design" class="section">
+        <div class="wrap">
+            <h2>Designvalg</h2>
+            <ul>
+                <li><strong>Kontrast:</strong> Mørk brun tekst på lys beige baggrund (AA/AAA på brødtekst).</li>
+                <li><strong>Preattentive attributes:</strong> Længde og farve fremhæver forskelle hurtigt.</li>
+                <li><strong>Affordances:</strong> Links og knapper er tydelige og genkendelige.</li>
+                <li><strong>Tilgængelighed:</strong> Farver, semantik og læsbarhed følger WCAG 2.1.</li>
+            </ul>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="wrap"><p>© 2025 Boller med ost — København. Data: brugerindsamlet.</p></div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const ctx = document.getElementById('bmoChart');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Indre by', 'Kastrup', 'Nørrebro', 'Østerbro'],
+                datasets: [{
+                    label: 'Gns. BMO-score',
+                    data: [4,3,3,3],
+                    backgroundColor: '#b36b00',
+                    borderColor: '#8c4a10',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: { y: { beginAtZero: true, suggestedMax: 5 } },
+                plugins: { legend: { display: false } }
+            }
+        });
+    });
+</script>
+</body>
+</html>
